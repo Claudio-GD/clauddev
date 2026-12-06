@@ -27,6 +27,7 @@ export function TournamentResults() {
           tournamentCode={id}
           title={tournamentData?.name}
           season={tournamentData?.from_to}
+          isFinished={tournamentData?.is_finished}
         />
       </>
     ) : null
