@@ -5,13 +5,23 @@ import { Leyend } from "@/components/ResultTable/Leyend"
 
 import useActiveRaces from "@/hooks/useActiveRaces"
 import useSeasonStandings from "@/hooks/useSeasonStandings"
+import Podium from "./Podium"
 
 type ResultTableProps = {
   tournamentCode: string
   setLider: (v: string | undefined) => void
+  isFinished?: boolean
+  title: string | undefined
+  season: string | undefined
 }
 
-export const ResultTable = ({ tournamentCode, setLider }: ResultTableProps) => {
+export const ResultTable = ({
+  tournamentCode,
+  setLider,
+  isFinished = false,
+  title,
+  season,
+}: ResultTableProps) => {
   const [open, setOpen] = useState(false)
   const [pilotId, setPilotId] = useState<string | null>(null)
   const [raceId, setRaceId] = useState<string | null>(null)
@@ -32,24 +42,26 @@ export const ResultTable = ({ tournamentCode, setLider }: ResultTableProps) => {
     setRaceId(raceId)
   }
 
+  const podium = isFinished && (
+    <Podium title={title} season={season} standings={standings} />
+  )
+
   return (
     <>
+      {podium}
       <Leyend />
       <div className="w-full bg-surface border border-surface rounded-2xl overflow-hidden shadow-lg shadow-surface/50">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse">
             <thead>
               <tr className="bg-surface/80 border-b border-surface">
-                <th className="sticky-column-left bg-surface/80 px-6 py-4 text-left min-w-[280px]">
+                <th className="sticky-column-left bg-surface/80 px-6 py-4 text-left min-w-70">
                   <span className="text-text-muted text-xs font-bold uppercase tracking-wider">
                     Piloto / Equipo
                   </span>
                 </th>
                 {activeRaces?.map((race) => (
-                  <th
-                    key={race.id}
-                    className="px-4 py-4 text-center min-w-[100px]"
-                  >
+                  <th key={race.id} className="px-4 py-4 text-center min-w-25">
                     <div className="flex flex-col items-center">
                       <span className="text-text-muted/60 text-[10px] uppercase font-bold">
                         {race.short_date}
@@ -60,7 +72,7 @@ export const ResultTable = ({ tournamentCode, setLider }: ResultTableProps) => {
                     </div>
                   </th>
                 ))}
-                <th className="px-4 py-4 text-center min-w-[100px] bg-surface/80 border-l border-surface">
+                <th className="px-4 py-4 text-center min-w-25 bg-surface/80 border-l border-surface">
                   <span className="text-primary text-xs font-bold uppercase tracking-wider">
                     Total
                   </span>

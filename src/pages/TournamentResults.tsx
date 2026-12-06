@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react"
 import { useParams } from "react-router-dom"
 
+import useTournament from "@/hooks/useTournament"
 import { DashboardStats } from "@/components/DashboardStats"
 import { ResultTable } from "@/components/ResultTable/ResultTable"
 import { TournamentHeader } from "@/components/TournamentHeader"
-import Podium from "@/components/Podium"
-import useTournament from "@/hooks/useTournament"
 
 export function TournamentResults() {
   const { id } = useParams()
@@ -20,17 +19,22 @@ export function TournamentResults() {
   const body =
     id !== undefined ? (
       <>
-        {tournamentData && (
+        {!tournamentData?.is_finished && (
           <DashboardStats pilotName={liderName} tournament={tournamentData} />
         )}
-        <ResultTable setLider={setLiderName} tournamentCode={id} />
+        <ResultTable
+          setLider={setLiderName}
+          tournamentCode={id}
+          title={tournamentData?.name}
+          season={tournamentData?.from_to}
+        />
       </>
     ) : null
 
   return (
     <>
       {tournamentData && <TournamentHeader tournament={tournamentData} />}
-      {tournamentData?.is_finished ? <Podium /> : body}
+      {tournamentData && body}
     </>
   )
 }
