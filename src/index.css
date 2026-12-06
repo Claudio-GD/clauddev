@@ -7,8 +7,10 @@
   --color-primary: #0fb854;
   --color-text: #ffffff;
   --color-text-muted: #ffffff;
+  --color-accent-orange: #ff5c00;
 
   --color-background: #102218;
+  --color-border: #ffffff;
   --color-surface: #152b20;
   --color-surface-highlight: #1c3629;
 
@@ -19,6 +21,7 @@
 .light {
   --color-primary: #13ec6d;
   --color-background: #f6f8f7;
+  --color-border: #000000;
   --color-surface: #ffffff;
   --color-surface-highlight: #f1f3f2;
   --color-text: #1a1c1e;

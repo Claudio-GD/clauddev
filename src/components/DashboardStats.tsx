@@ -22,12 +22,6 @@ export const DashboardStats = ({
     setOpen(true)
   }
 
-  const pilotStatus = tournament
-    ? tournament.is_finished
-      ? "Ganador "
-      : "Lider "
-    : ""
-
   if (isLoading) return <StatsSkeleton />
   if (error) return <p>Error: {error.message}</p>
 
@@ -57,17 +51,19 @@ export const DashboardStats = ({
             </div>
           </a>
         )}
-        <div className="bg-surface border border-surface rounded-2xl p-4 flex items-center gap-4 shadow-sm">
-          <div className="size-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
-            <span className="material-symbols-outlined">trophy</span>
+        {!tournament?.is_finished && (
+          <div className="bg-surface border border-surface rounded-2xl p-4 flex items-center gap-4 shadow-sm">
+            <div className="size-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+              <span className="material-symbols-outlined">trophy</span>
+            </div>
+            <div>
+              <p className="text-text-muted text-xs font-medium uppercase">
+                Lider del campeonato
+              </p>
+              <p className="text-text font-bold">{pilotName}</p>
+            </div>
           </div>
-          <div>
-            <p className="text-text-muted text-xs font-medium uppercase">
-              {pilotStatus} del campeonato
-            </p>
-            <p className="text-text font-bold">{pilotName}</p>
-          </div>
-        </div>
+        )}
       </div>
       {nextRace && (
         <NextRace open={open} setOpen={setOpen} nextRace={nextRace} />

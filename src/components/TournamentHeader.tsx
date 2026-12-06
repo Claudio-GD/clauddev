@@ -7,7 +7,7 @@ type THeaderProps = {
 export const TournamentHeader = ({ tournament }: THeaderProps) => (
   <div className="relative flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 bg-surface border border-surface rounded-2xl p-6 md:p-10 overflow-hidden shadow-sm">
     <div className="absolute inset-y-0 right-0 w-full md:w-3/5 pointer-events-none">
-      <div className="absolute inset-0 bg-gradient-to-r from-surface-light via-surface-light/80 to-transparent z-10"></div>
+      <div className="absolute inset-0 bg-linear-to-r from-surface-light via-surface-light/80 to-transparent z-10"></div>
       <img
         alt={tournament.name}
         className="w-full h-full object-cover object-center opacity-20 mix-blend-multiply"
